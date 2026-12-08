@@ -36,7 +36,8 @@ public sealed class App : Application
     private RateLimitState? _lastClaudeUsage;
     private DateTimeOffset? _lastClaudeUpdatedAt;
     private string? _renderedTrayIconStyle;
-    private int? _renderedTrayRemainingPercent;
+    private TrayIconReading? _renderedTrayReading;
+    private string? _renderedTrayIconShape;
     private bool _shutdownRequested;
     private Task? _shutdownTask;
     private readonly AppUpdateChecker _updateChecker = new();
@@ -322,7 +323,7 @@ public sealed class App : Application
         return menu;
     }
 
-    private WindowIcon CreateTrayWindowIcon()
+    private WindowIcon CreateTrayWindowIcon(TrayIconReading? reading)
     {
         if (_settings.TrayIconStyle == TrayIconStyleOptions.Original)
         {
@@ -331,12 +332,8 @@ public sealed class App : Application
             return new WindowIcon(iconStream);
         }
 
-        var remainingPercent = TrayIconRenderer.ResolveRemainingPercent(
-            _settings.TrayIconStyle,
-            _lastClaudeUsage,
-            _lastCodexUsage);
         using var generatedIcon = new MemoryStream(
-            TrayIconRenderer.CreateUsageIcon(remainingPercent),
+            TrayIconRenderer.CreateUsageIcon(reading, _settings.TrayIconShape),
             writable: false);
         return new WindowIcon(generatedIcon);
     }
@@ -349,20 +346,24 @@ public sealed class App : Application
         }
 
         var style = TrayIconStyleOptions.Normalize(_settings.TrayIconStyle);
-        var remainingPercent = TrayIconRenderer.ResolveRemainingPercent(
+        var reading = TrayIconRenderer.Resolve(
             style,
             _lastClaudeUsage,
-            _lastCodexUsage);
+            _lastCodexUsage,
+            _settings);
+        var shape = TrayIconShapeOptions.Normalize(_settings.TrayIconShape);
         if (style == _renderedTrayIconStyle &&
             (style == TrayIconStyleOptions.Original ||
-             remainingPercent == _renderedTrayRemainingPercent))
+             (reading == _renderedTrayReading &&
+              shape == _renderedTrayIconShape)))
         {
             return;
         }
 
-        _trayIcon.Icon = CreateTrayWindowIcon();
+        _trayIcon.Icon = CreateTrayWindowIcon(reading);
         _renderedTrayIconStyle = style;
-        _renderedTrayRemainingPercent = remainingPercent;
+        _renderedTrayReading = reading;
+        _renderedTrayIconShape = shape;
     }
 
     private void DisposeTrayIcon()
@@ -377,7 +378,8 @@ public sealed class App : Application
         _trayIcon.IsVisible = false;
         _trayIcon = null;
         _renderedTrayIconStyle = null;
-        _renderedTrayRemainingPercent = null;
+        _renderedTrayReading = null;
+        _renderedTrayIconShape = null;
         TrayIcon.SetIcons(this, new TrayIcons());
     }
 
@@ -630,6 +632,8 @@ public sealed class App : Application
         try
         {
             _settings = CompanionSettingsStore.Save(_settings with { BadgeAverage = method });
+            // Tray styles that average limits use the same method.
+            UpdateTrayIconImage();
         }
         catch (Exception exception) when (
             exception is IOException or

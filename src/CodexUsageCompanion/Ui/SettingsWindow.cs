@@ -24,6 +24,7 @@ public sealed class SettingsWindow : Window
     private readonly UiText _text;
     private readonly CheckBox _systemTray;
     private readonly ComboBox _trayIconStyle;
+    private readonly ComboBox _trayIconShape;
     private readonly CheckBox _showTaskbarIcon;
     private readonly CheckBox _startOnBoot;
     private readonly CheckBox _minimizeOnStart;
@@ -114,18 +115,17 @@ public sealed class SettingsWindow : Window
         };
         var trayIconStyles = new[]
         {
-            new TrayIconStyleChoice(
-                TrayIconStyleOptions.Original,
-                text.OriginalTrayIconStyle),
-            new TrayIconStyleChoice(
-                TrayIconStyleOptions.ClaudeCurrentSession,
-                text.ClaudeCurrentTrayIconStyle),
-            new TrayIconStyleChoice(
-                TrayIconStyleOptions.ClaudeWeeklySession,
-                text.ClaudeWeeklyTrayIconStyle),
-            new TrayIconStyleChoice(
-                TrayIconStyleOptions.CodexSession,
-                text.CodexSessionTrayIconStyle)
+            new TrayIconStyleChoice(TrayIconStyleOptions.Original, text.OriginalTrayIconStyle),
+            new TrayIconStyleChoice(TrayIconStyleOptions.Lowest, text.LowestTrayIconStyle),
+            new TrayIconStyleChoice(TrayIconStyleOptions.Average, text.AverageTrayIconStyle),
+            new TrayIconStyleChoice(TrayIconStyleOptions.ClaudeLowest, text.ClaudeLowestTrayIconStyle),
+            new TrayIconStyleChoice(TrayIconStyleOptions.ClaudeCurrentSession, text.ClaudeCurrentTrayIconStyle),
+            new TrayIconStyleChoice(TrayIconStyleOptions.ClaudeWeeklySession, text.ClaudeWeeklyTrayIconStyle),
+            new TrayIconStyleChoice(TrayIconStyleOptions.ClaudeAverage, text.ClaudeAverageTrayIconStyle),
+            new TrayIconStyleChoice(TrayIconStyleOptions.CodexLowest, text.CodexLowestTrayIconStyle),
+            new TrayIconStyleChoice(TrayIconStyleOptions.CodexSession, text.CodexSessionTrayIconStyle),
+            new TrayIconStyleChoice(TrayIconStyleOptions.CodexWeekly, text.CodexWeeklyTrayIconStyle),
+            new TrayIconStyleChoice(TrayIconStyleOptions.CodexAverage, text.CodexAverageTrayIconStyle)
         };
         var selectedTrayIconStyle = TrayIconStyleOptions.Normalize(
             settings.TrayIconStyle);
@@ -136,6 +136,21 @@ public sealed class SettingsWindow : Window
                 choice.Value == selectedTrayIconStyle),
             HorizontalAlignment = HorizontalAlignment.Stretch
         };
+        var trayIconShapes = new[]
+        {
+            new OptionChoice(TrayIconShapeOptions.Number, text.NumberTrayIconShape),
+            new OptionChoice(TrayIconShapeOptions.Ring, text.RingTrayIconShape),
+            new OptionChoice(TrayIconShapeOptions.Pie, text.PieTrayIconShape),
+            new OptionChoice(TrayIconShapeOptions.Battery, text.BatteryTrayIconShape)
+        };
+        var selectedTrayIconShape = TrayIconShapeOptions.Normalize(settings.TrayIconShape);
+        _trayIconShape = new ComboBox
+        {
+            ItemsSource = trayIconShapes,
+            SelectedItem = trayIconShapes.First(choice => choice.Value == selectedTrayIconShape),
+            HorizontalAlignment = HorizontalAlignment.Stretch
+        };
+        _trayIconStyle.SelectionChanged += (_, _) => UpdateTrayIconShapeControls();
         _showTaskbarIcon = new CheckBox
         {
             Content = text.ShowTaskbarIconOption,
@@ -620,7 +635,8 @@ public sealed class SettingsWindow : Window
         AddPage(SettingsPageOptions.Window, text.WindowSettingsGroup, WindowIcon,
             Row(text.PositionOption, _position),
             Row(text.WindowLabel, _alwaysOnTop, _showTaskbarIcon),
-            Row(text.SystemTrayLabel, _systemTray, Hint(text.TrayIconStyleOption, secondary: false), _trayIconStyle),
+            Row(text.SystemTrayLabel, _systemTray, Hint(text.TrayIconStyleOption, secondary: false), _trayIconStyle, Hint(text.TrayIconAverageHint),
+                Hint(text.TrayIconShapeOption, secondary: false), _trayIconShape),
             Row(text.StartupLabel, _startOnBoot, _minimizeOnStart));
         AddPage(SettingsPageOptions.Notifications, text.NotificationSettingsGroup, NotificationsIcon,
             Row(text.AlertsLabel, _lowUsageAlert, _notifyOnReset),
@@ -730,6 +746,7 @@ public sealed class SettingsWindow : Window
         UpdateUsageLoggingControls();
         UpdateLowUsageAlertControls();
         UpdateMinimizeOnStartControls();
+        UpdateTrayIconShapeControls();
         UpdateDisplayedLimitControls();
         UpdateDesignControls();
         _overlayDesign.SelectionChanged += (_, _) => UpdateDesignControls();
@@ -842,6 +859,7 @@ public sealed class SettingsWindow : Window
             _settings = defaults;
             _systemTray.IsChecked = defaults.EnableSystemTray;
             _trayIconStyle.SelectedItem = _trayIconStyle.Items.OfType<TrayIconStyleChoice>().First(choice => choice.Value == defaults.TrayIconStyle);
+            _trayIconShape.SelectedItem = _trayIconShape.Items.OfType<OptionChoice>().First(choice => choice.Value == defaults.TrayIconShape);
             _showTaskbarIcon.IsChecked = defaults.ShowTaskbarIcon;
             _autoUpdateCheck.IsChecked = defaults.EnableAutoUpdateCheck;
             _autoInstallUpdates.IsChecked = defaults.EnableAutoInstallUpdates;
@@ -1048,6 +1066,9 @@ public sealed class SettingsWindow : Window
             TrayIconStyle =
                 (_trayIconStyle.SelectedItem as TrayIconStyleChoice)?.Value ??
                 TrayIconStyleOptions.Original,
+            TrayIconShape =
+                (_trayIconShape.SelectedItem as OptionChoice)?.Value ??
+                TrayIconShapeOptions.Number,
             ShowTaskbarIcon = _showTaskbarIcon.IsChecked == true,
             EnableAutoUpdateCheck = _autoUpdateCheck.IsChecked == true,
             // Keep the saved choice on an installation that cannot update itself.
@@ -1134,6 +1155,14 @@ public sealed class SettingsWindow : Window
     private void UpdateMinimizeOnStartControls()
     {
         _minimizeOnStart.IsVisible = _startOnBoot.IsChecked == true;
+    }
+
+    /// <summary>The original icon shows no usage, so there is no look to choose.</summary>
+    private void UpdateTrayIconShapeControls()
+    {
+        _trayIconShape.IsEnabled =
+            (_trayIconStyle.SelectedItem as TrayIconStyleChoice)?.Value is { } style &&
+            style != TrayIconStyleOptions.Original;
     }
 
     private void HandleDateTimeFormatChanged(

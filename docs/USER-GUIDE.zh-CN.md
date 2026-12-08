@@ -113,11 +113,29 @@ Claude Code 没有官方用量 API。程序会读取 Claude Code 保存在 `~/.c
 | 样式 | 图标 |
 | --- | --- |
 | `original`（默认） | 程序图标。 |
+| `lowest` | 面板中显示的限制里最少的剩余百分比。 |
+| `average` | 面板中显示的限制的平均值。 |
+| `claude-lowest` | Claude 显示中限制里最少的剩余百分比。 |
 | `claude-current-session` | Claude 当前会话的剩余百分比。 |
 | `claude-weekly-session` | Claude 每周剩余百分比。 |
+| `claude-average` | Claude 显示中限制的平均值。 |
+| `codex-lowest` | Codex 显示中限制里最少的剩余百分比。 |
 | `codex-session` | Codex 5 小时剩余百分比。若无此限制，则显示 Codex 每周剩余百分比。 |
+| `codex-weekly` | Codex 每周剩余百分比。 |
+| `codex-average` | Codex 显示中限制的平均值。 |
 
-数字样式在深色背景上显示粗体七段数字，不含百分号。
+平均值样式按**徽章平均方式**设置合并各项限制，与面板标题徽章相同。选择**与平均速度的差距**时，图标显示带正负号的差距而非百分比，例如 `-12`，并使用速度颜色：达到或快于平均速度为绿色，越落后依次为黄色、橙色和红色。在平均速度时，圆环、饼图和电池为半满。
+
+**系统托盘图标外观**设置用量样式如何显示百分比。`original` 无法使用此设置。
+
+| 外观 | 图标 |
+| --- | --- |
+| `number`（默认） | 在深色背景上显示粗体七段数字，不含百分号，并使用用量颜色。 |
+| `ring` | 按剩余百分比顺时针填满的圆环，中间显示数字。 |
+| `pie` | 随用量使用而缩小的饼图。 |
+| `battery` | 电量等于剩余百分比的电池。 |
+
+图标使用与面板相同的颜色：80% 及以上为绿色，低于 80% 为黄色，低于 60% 为橙色，低于 40% 为红色。尚未获取用量时，数字和圆环显示 `--`，饼图和电池为空。
 
 托盘菜单有以下选项：
 
@@ -311,7 +329,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 | --- | --- |
 | **用量** | 启用各提供方、显示的限制、平均速度指针、更新间隔（1–60 分钟，默认为 1）。 |
 | **外观** | 语言、主题、设计、限制行、标题徽章、徽章平均方式、面板字体大小（80–150%）、背景颜色、列间距（仅旧版设计）。 |
-| **窗口与启动** | 窗口位置、始终置顶、任务栏图标、系统托盘和托盘图标样式、登录时启动、启动时最小化。 |
+| **窗口与启动** | 窗口位置、始终置顶、任务栏图标、系统托盘、托盘图标样式和外观、登录时启动、启动时最小化。 |
 | **通知** | 低用量警报、重置通知、警报阈值。 |
 | **日期与时间** | 重置日期时间格式、最后更新日期时间格式。 |
 | **日志** | 用量日志、日志文件路径、日志格式。 |
@@ -357,6 +375,7 @@ ${XDG_CONFIG_HOME:-$HOME/.config}/claude-codex-usage-companion/settings.json
   "enableCodexUsage": true,
   "enableSystemTray": false,
   "trayIconStyle": "original",
+  "trayIconShape": "number",
   "showTaskbarIcon": true,
   "enableAutoUpdateCheck": true,
   "startOnBoot": false,
@@ -395,7 +414,8 @@ ${XDG_CONFIG_HOME:-$HOME/.config}/claude-codex-usage-companion/settings.json
 | `overlayDesign` | `latest`, `previous`, `rings` |
 | `headerBadge` | `lowest`, `average`, `claude`, `claude-session`, `claude-weekly`, `claude-average`, `codex`, `codex-five-hour`, `codex-weekly`, `codex-average`, `hidden` |
 | `badgeAverage` | `plain`, `time-to-reset`, `window-length`, `pace` |
-| `trayIconStyle` | `original`, `claude-current-session`, `claude-weekly-session`, `codex-session` |
+| `trayIconStyle` | `original`, `lowest`, `average`, `claude-lowest`, `claude-current-session`, `claude-weekly-session`, `claude-average`, `codex-lowest`, `codex-session`, `codex-weekly`, `codex-average` |
+| `trayIconShape` | `number`, `ring`, `pie`, `battery` |
 | `position` | `left-top`, `middle-top`, `right-top`, `left-center`, `middle-center`, `right-center`, `left-bottom`, `middle-bottom`, `right-bottom`, `custom`。也接受 `top-left` 等旧版值。 |
 | `settingsPage` | `usage`, `appearance`, `window`, `notifications`, `dateTime`, `logging`, `updates` |
 | `usageLogFormat` | `txt`, `csv`, `jsonl` |

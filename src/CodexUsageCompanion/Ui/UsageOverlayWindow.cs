@@ -453,10 +453,8 @@ public sealed class UsageOverlayWindow : Window
         var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
         void Consider(bool enabled, bool shown, string provider, UsageCardKind kind, string limit, RateLimitWindowState? state)
         {
-            if (enabled && state is not null)
-                entries.Add(new BadgeEntry(provider, kind, limit, state.RemainingPercent, shown,
-                    state.WindowDurationMins is > 0 ? state.WindowDurationMins.Value : null,
-                    state.ResetsAt is long resetsAt ? Math.Max(0, resetsAt - now) / 60d : null));
+            if (UsagePresentation.CreateBadgeEntry(enabled, shown, provider, kind, limit, state, now) is { } entry)
+                entries.Add(entry);
         }
 
         Consider(_claudeEnabled, _showClaudeSession, "Claude", UsageCardKind.ClaudeSession, _text.ClaudeFiveHourTitle, _lastClaudeState?.FiveHour);

@@ -49,6 +49,20 @@ public sealed record BadgeValue(int RemainingPercent, BadgeEntry? Source, int Co
 public static class UsagePresentation
 {
     /// <summary>
+    /// A badge entry for one limit, or null when its provider is off or it has no data.
+    /// </summary>
+    public static BadgeEntry? CreateBadgeEntry(bool enabled, bool shown, string provider, UsageCardKind kind,
+        string limit, RateLimitWindowState? state, long nowUnixSeconds)
+    {
+        if (!enabled || state is null)
+            return null;
+
+        return new BadgeEntry(provider, kind, limit, state.RemainingPercent, shown,
+            state.WindowDurationMins is > 0 ? state.WindowDurationMins.Value : null,
+            state.ResetsAt is long resetsAt ? Math.Max(0, resetsAt - nowUnixSeconds) / 60d : null);
+    }
+
+    /// <summary>
     /// Picks the header badge value for a <see cref="Configuration.HeaderBadgeOptions"/> mode,
     /// or null when the badge is hidden or the limits it needs have no data. Average modes
     /// combine limits with <paramref name="averageMethod"/>.

@@ -16,6 +16,7 @@ public sealed record CompanionSettings
     public bool EnableCodexUsage { get; init; } = true;
     public bool EnableSystemTray { get; init; }
     public string TrayIconStyle { get; init; } = TrayIconStyleOptions.Original;
+    public string TrayIconShape { get; init; } = TrayIconShapeOptions.Number;
     public bool ShowTaskbarIcon { get; init; } = true;
     public bool EnableAutoUpdateCheck { get; init; } = true;
     public bool EnableAutoInstallUpdates { get; init; }

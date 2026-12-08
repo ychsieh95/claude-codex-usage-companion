@@ -556,6 +556,23 @@ public sealed record UiText(
         _ => "Original icon"
     };
 
+    public string LowestTrayIconStyle =>
+        UpdateText("Lowest remaining of shown limits", "顯示中限制的最少剩餘用量", "显示中限制的最少剩余用量");
+    public string AverageTrayIconStyle =>
+        UpdateText("Average of shown limits", "顯示中限制的平均值", "显示中限制的平均值");
+    public string ClaudeLowestTrayIconStyle =>
+        UpdateText("Claude lowest remaining", "Claude 最少剩餘用量", "Claude 最少剩余用量");
+    public string ClaudeAverageTrayIconStyle =>
+        UpdateText("Claude average", "Claude 平均值", "Claude 平均值");
+    public string CodexLowestTrayIconStyle =>
+        UpdateText("Codex lowest remaining", "Codex 最少剩餘用量", "Codex 最少剩余用量");
+    public string CodexAverageTrayIconStyle =>
+        UpdateText("Codex average", "Codex 平均值", "Codex 平均值");
+    public string TrayIconAverageHint => UpdateText(
+        "Averages use the Badge average setting in Appearance.",
+        "平均值使用「外觀」中的「徽章平均方式」設定。",
+        "平均值使用“外观”中的“徽章平均方式”设置。");
+
     public string ClaudeCurrentTrayIconStyle => Language switch
     {
         UiLanguage.TraditionalChinese => "Claude 目前工作階段剩餘用量",
@@ -572,9 +589,51 @@ public sealed record UiText(
 
     public string CodexSessionTrayIconStyle => Language switch
     {
-        UiLanguage.TraditionalChinese => "Codex 工作階段剩餘用量",
-        UiLanguage.SimplifiedChinese => "Codex 会话剩余用量",
-        _ => "Codex session remaining"
+        UiLanguage.TraditionalChinese => "Codex 5 小時剩餘用量",
+        UiLanguage.SimplifiedChinese => "Codex 5 小时剩余用量",
+        _ => "Codex 5-hour remaining"
+    };
+
+    public string CodexWeeklyTrayIconStyle => Language switch
+    {
+        UiLanguage.TraditionalChinese => "Codex 每週剩餘用量",
+        UiLanguage.SimplifiedChinese => "Codex 每周剩余用量",
+        _ => "Codex weekly remaining"
+    };
+
+    public string TrayIconShapeOption => Language switch
+    {
+        UiLanguage.TraditionalChinese => "系統匣圖示外觀",
+        UiLanguage.SimplifiedChinese => "系统托盘图标外观",
+        _ => "System tray icon look"
+    };
+
+    public string NumberTrayIconShape => Language switch
+    {
+        UiLanguage.TraditionalChinese => "數字",
+        UiLanguage.SimplifiedChinese => "数字",
+        _ => "Number"
+    };
+
+    public string RingTrayIconShape => Language switch
+    {
+        UiLanguage.TraditionalChinese => "圓環",
+        UiLanguage.SimplifiedChinese => "圆环",
+        _ => "Ring"
+    };
+
+    public string PieTrayIconShape => Language switch
+    {
+        UiLanguage.TraditionalChinese => "圓餅",
+        UiLanguage.SimplifiedChinese => "饼图",
+        _ => "Pie"
+    };
+
+    public string BatteryTrayIconShape => Language switch
+    {
+        UiLanguage.TraditionalChinese => "電池",
+        UiLanguage.SimplifiedChinese => "电池",
+        _ => "Battery"
     };
 
     public string OkAction => Language switch

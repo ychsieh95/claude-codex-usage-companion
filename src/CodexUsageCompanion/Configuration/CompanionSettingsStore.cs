@@ -192,6 +192,7 @@ public static class CompanionSettingsStore
             PercentageTimeSpacing = OverlayAppearanceOptions.NormalizeSpacing(settings.PercentageTimeSpacing),
             LabelPercentageSpacing = OverlayAppearanceOptions.NormalizeLabelPercentageSpacing(settings.LabelPercentageSpacing),
             TrayIconStyle = TrayIconStyleOptions.Normalize(settings.TrayIconStyle),
+            TrayIconShape = TrayIconShapeOptions.Normalize(settings.TrayIconShape),
             LowUsageAlertThresholdPercent = UsageAlertOptions.NormalizeThreshold(
                 settings.LowUsageAlertThresholdPercent),
             UsageLogFilePath = UsageLogOptions.NormalizeFilePath(

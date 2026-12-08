@@ -179,7 +179,17 @@ public sealed class UiTextTests
         Assert.Equal("Original icon", text.OriginalTrayIconStyle);
         Assert.Equal("Claude current session remaining", text.ClaudeCurrentTrayIconStyle);
         Assert.Equal("Claude weekly session remaining", text.ClaudeWeeklyTrayIconStyle);
-        Assert.Equal("Codex session remaining", text.CodexSessionTrayIconStyle);
+        Assert.Equal("Codex 5-hour remaining", text.CodexSessionTrayIconStyle);
+        Assert.Equal("Codex weekly remaining", text.CodexWeeklyTrayIconStyle);
+        Assert.Equal("Lowest remaining of shown limits", text.LowestTrayIconStyle);
+        Assert.Equal("Average of shown limits", text.AverageTrayIconStyle);
+        Assert.Equal("Claude average", text.ClaudeAverageTrayIconStyle);
+        Assert.Equal("Codex lowest remaining", text.CodexLowestTrayIconStyle);
+        Assert.Equal("System tray icon look", text.TrayIconShapeOption);
+        Assert.Equal("Number", text.NumberTrayIconShape);
+        Assert.Equal("Ring", text.RingTrayIconShape);
+        Assert.Equal("Pie", text.PieTrayIconShape);
+        Assert.Equal("Battery", text.BatteryTrayIconShape);
         Assert.Equal("OK", text.OkAction);
         Assert.Equal("Apply", text.ApplyAction);
         Assert.Equal("Current session", text.ClaudeFiveHourTitle);

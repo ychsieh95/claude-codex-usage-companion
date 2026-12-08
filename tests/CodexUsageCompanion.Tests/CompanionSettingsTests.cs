@@ -57,6 +57,7 @@ public sealed class CompanionSettingsTests
             Assert.True(settings.EnableClaudeUsage);
             Assert.False(settings.EnableSystemTray);
             Assert.Equal(TrayIconStyleOptions.Original, settings.TrayIconStyle);
+            Assert.Equal(TrayIconShapeOptions.Number, settings.TrayIconShape);
             Assert.True(settings.ShowTaskbarIcon);
             Assert.False(settings.StartOnBoot);
             Assert.False(settings.MinimizeOnStart);
@@ -241,6 +242,7 @@ public sealed class CompanionSettingsTests
                 {
                     EnableSystemTray = true,
                     TrayIconStyle = TrayIconStyleOptions.CodexSession,
+                    TrayIconShape = TrayIconShapeOptions.Pie,
                     ShowTaskbarIcon = false,
                     StartOnBoot = true,
                     MinimizeOnStart = true,
@@ -264,6 +266,7 @@ public sealed class CompanionSettingsTests
 
             Assert.True(saved.EnableSystemTray);
             Assert.Equal(TrayIconStyleOptions.CodexSession, saved.TrayIconStyle);
+            Assert.Equal(TrayIconShapeOptions.Pie, loaded.TrayIconShape);
             Assert.False(saved.ShowTaskbarIcon);
             Assert.True(saved.StartOnBoot);
             Assert.True(saved.MinimizeOnStart);

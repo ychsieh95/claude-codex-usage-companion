@@ -113,11 +113,29 @@ To show the panel again, select the tray icon or **Show window**, or start the a
 | Style | Icon |
 | --- | --- |
 | `original` (default) | The app icon. |
+| `lowest` | The lowest remaining percentage of the limits shown in the panel. |
+| `average` | The average of the limits shown in the panel. |
+| `claude-lowest` | Claude's lowest remaining percentage among its shown limits. |
 | `claude-current-session` | Claude current session remaining percentage. |
 | `claude-weekly-session` | Claude weekly remaining percentage. |
+| `claude-average` | The average of Claude's shown limits. |
+| `codex-lowest` | Codex's lowest remaining percentage among its shown limits. |
 | `codex-session` | Codex 5-hour remaining percentage. If that limit is not available, Codex weekly. |
+| `codex-weekly` | Codex weekly remaining percentage. |
+| `codex-average` | The average of Codex's shown limits. |
 
-Numeric styles show bold seven-segment digits on a dark background, without a percent sign.
+The average styles combine limits with the **Badge average** setting, the same as the panel's header badge. With **Gap from even pace**, the icon shows the signed gap instead of a percentage, for example `-12`, in the pace colors: green on or ahead of an even pace, then yellow, orange, and red as usage falls further behind. The ring, pie, and battery are half full at an even pace.
+
+**Tray icon look** sets how a usage style draws its percentage. It is not available for `original`.
+
+| Look | Icon |
+| --- | --- |
+| `number` (default) | Bold seven-segment digits on a dark background, without a percent sign, in the usage color. |
+| `ring` | A ring that fills clockwise with the remaining percentage, with the digits inside. |
+| `pie` | A pie slice that shrinks as the limit is used. |
+| `battery` | A battery whose charge level is the remaining percentage. |
+
+The icons use the panel's colors: green at 80% or more, yellow below 80%, orange below 60%, and red below 40%. When usage is not available yet, the number and ring show `--`, and the pie and battery are empty.
 
 The tray menu has these items:
 
@@ -311,7 +329,7 @@ Select **⚙ Settings** in the panel header or the tray menu. Settings has these
 | --- | --- |
 | **Usage** | Enable each provider, displayed limits, even-pace pointer, update interval (1–60 minutes, default 1). |
 | **Appearance** | Language, theme, design, limit rows, header badge, badge average, panel font size (80–150%), background color, column gaps (previous design only). |
-| **Window and startup** | Window position, always on top, taskbar icon, system tray and tray icon style, start at sign-in, minimize at startup. |
+| **Window and startup** | Window position, always on top, taskbar icon, system tray, tray icon style and look, start at sign-in, minimize at startup. |
 | **Notifications** | Low-usage alert, reset notification, alert threshold. |
 | **Date and time** | Reset date/time format, last-updated date/time format. |
 | **Logging** | Usage logging, log file path, log format. |
@@ -357,6 +375,7 @@ ${XDG_CONFIG_HOME:-$HOME/.config}/claude-codex-usage-companion/settings.json
   "enableCodexUsage": true,
   "enableSystemTray": false,
   "trayIconStyle": "original",
+  "trayIconShape": "number",
   "showTaskbarIcon": true,
   "enableAutoUpdateCheck": true,
   "startOnBoot": false,
@@ -395,7 +414,8 @@ ${XDG_CONFIG_HOME:-$HOME/.config}/claude-codex-usage-companion/settings.json
 | `overlayDesign` | `latest`, `previous`, `rings` |
 | `headerBadge` | `lowest`, `average`, `claude`, `claude-session`, `claude-weekly`, `claude-average`, `codex`, `codex-five-hour`, `codex-weekly`, `codex-average`, `hidden` |
 | `badgeAverage` | `plain`, `time-to-reset`, `window-length`, `pace` |
-| `trayIconStyle` | `original`, `claude-current-session`, `claude-weekly-session`, `codex-session` |
+| `trayIconStyle` | `original`, `lowest`, `average`, `claude-lowest`, `claude-current-session`, `claude-weekly-session`, `claude-average`, `codex-lowest`, `codex-session`, `codex-weekly`, `codex-average` |
+| `trayIconShape` | `number`, `ring`, `pie`, `battery` |
 | `position` | `left-top`, `middle-top`, `right-top`, `left-center`, `middle-center`, `right-center`, `left-bottom`, `middle-bottom`, `right-bottom`, `custom`. Legacy values such as `top-left` are also accepted. |
 | `settingsPage` | `usage`, `appearance`, `window`, `notifications`, `dateTime`, `logging`, `updates` |
 | `usageLogFormat` | `txt`, `csv`, `jsonl` |
