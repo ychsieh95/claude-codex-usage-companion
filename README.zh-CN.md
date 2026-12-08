@@ -30,7 +30,7 @@ Claude Codex Usage Companion 在 Linux 桌面显示 Claude Code 和 Codex 的用
 | --- | --- |
 | [桌面面板](docs/USER-GUIDE.zh-CN.md#桌面面板) | 显示各项用量限制的剩余百分比、重置时间和使用速度。面板保持在其他窗口上方。 |
 | [用量提供方](docs/USER-GUIDE.zh-CN.md#用量提供方) | 读取 Claude Code 和 Codex 用量。可分别启用或禁用提供方。 |
-| [系统托盘](docs/USER-GUIDE.zh-CN.md#系统托盘) | 关闭面板后，程序仍继续运行。托盘图标可显示剩余百分比。 |
+| [系统托盘](docs/USER-GUIDE.zh-CN.md#系统托盘) | 关闭面板后，程序仍继续运行。托盘图标可用数字、圆环、饼图或电池显示剩余百分比。 |
 | [通知](docs/USER-GUIDE.zh-CN.md#通知) | 剩余用量偏低或限制重置时，发送桌面通知。 |
 | [用量日志](docs/USER-GUIDE.zh-CN.md#用量日志) | 将每次用量更新写入 TXT、CSV 或 JSONL 文件。 |
 | [更新](docs/USER-GUIDE.zh-CN.md#更新) | 在 GitHub 检查新版本，并可下载、验证和安装。 |
@@ -108,7 +108,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 #### Debian 软件包
 
 ```bash
-sudo apt install ./claude-codex-usage-companion_0.2.3_amd64.deb
+sudo apt install ./claude-codex-usage-companion_0.2.4_amd64.deb
 ```
 
 软件包会安装以下内容：
@@ -120,7 +120,7 @@ sudo apt install ./claude-codex-usage-companion_0.2.3_amd64.deb
 #### Snap 软件包
 
 ```bash
-sudo snap install --classic --dangerous ./claude-codex-usage-companion_0.2.3_amd64.snap
+sudo snap install --classic --dangerous ./claude-codex-usage-companion_0.2.4_amd64.snap
 ```
 
 因为文件并非来自 Snap Store，所以需要 `--dangerous` 标志。此 snap 使用 classic 限制模式。程序必须读取并更新 Claude 凭据、读取 `~/.codex`、启动 `codex`、写入自动启动项并调用 `notify-send`。
@@ -134,14 +134,14 @@ sudo snap alias claude-codex-usage-companion claude-codex-usage
 要安装附带的 Plasma 小部件：
 
 ```bash
-kpackagetool6 --type Plasma/Applet --install /snap/claude-codex-usage-companion/current/usr/share/plasma/claude-codex-usage-companion-0.2.3.plasmoid
+kpackagetool6 --type Plasma/Applet --install /snap/claude-codex-usage-companion/current/usr/share/plasma/claude-codex-usage-companion-0.2.4.plasmoid
 ```
 
 #### 便携压缩包
 
 ```bash
-tar -xzf claude-codex-usage-companion-0.2.3-linux-x64.tar.gz
-cd claude-codex-usage-companion-0.2.3-linux-x64
+tar -xzf claude-codex-usage-companion-0.2.4-linux-x64.tar.gz
+cd claude-codex-usage-companion-0.2.4-linux-x64
 install -D -m 755 claude-codex-usage-companion ~/.local/bin/claude-codex-usage-companion
 ```
 
@@ -154,14 +154,14 @@ install -D -m 755 claude-codex-usage-companion ~/.local/bin/claude-codex-usage-c
 此软件包仅供 snap 或便携压缩包使用。安装时不需要 root 权限：
 
 ```bash
-kpackagetool6 --type Plasma/Applet --install ./claude-codex-usage-companion-0.2.3.plasmoid
+kpackagetool6 --type Plasma/Applet --install ./claude-codex-usage-companion-0.2.4.plasmoid
 ```
 
 要更新小部件，请将 `--install` 改为 `--upgrade`。
 
 #### Codex 插件
 
-解压 `CodexUsageCompanionMarketplace-v0.2.3-linux-x64.zip`，然后添加市场：
+解压 `CodexUsageCompanionMarketplace-v0.2.4-linux-x64.zip`，然后添加市场：
 
 ```bash
 codex plugin marketplace add /path/to/extracted-marketplace

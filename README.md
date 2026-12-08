@@ -30,7 +30,7 @@ This Linux version is based on [gkfriend/codex-usage-companion](https://github.c
 | --- | --- |
 | [Desktop panel](docs/USER-GUIDE.md#desktop-panel) | Shows each usage limit with its remaining percentage, reset time, and pace. It stays above other windows. |
 | [Usage providers](docs/USER-GUIDE.md#usage-providers) | Reads Claude Code and Codex usage. You can enable or disable each provider. |
-| [System tray](docs/USER-GUIDE.md#system-tray) | Keeps the app running when the panel is closed. The tray icon can show a remaining percentage. |
+| [System tray](docs/USER-GUIDE.md#system-tray) | Keeps the app running when the panel is closed. The tray icon can show a remaining percentage as a number, ring, pie, or battery. |
 | [Notifications](docs/USER-GUIDE.md#notifications) | Sends a desktop notification when usage is low or a limit resets. |
 | [Usage logging](docs/USER-GUIDE.md#usage-logging) | Writes each usage update to a TXT, CSV, or JSONL file. |
 | [Updates](docs/USER-GUIDE.md#updates) | Checks GitHub for new releases. It can download, verify, and install them. |
@@ -108,7 +108,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 #### Debian package
 
 ```bash
-sudo apt install ./claude-codex-usage-companion_0.2.3_amd64.deb
+sudo apt install ./claude-codex-usage-companion_0.2.4_amd64.deb
 ```
 
 The package installs:
@@ -120,7 +120,7 @@ The package installs:
 #### Snap package
 
 ```bash
-sudo snap install --classic --dangerous ./claude-codex-usage-companion_0.2.3_amd64.snap
+sudo snap install --classic --dangerous ./claude-codex-usage-companion_0.2.4_amd64.snap
 ```
 
 The `--dangerous` flag is necessary because the file does not come from the Snap Store. The snap uses classic confinement. The app must read and renew Claude credentials, read `~/.codex`, start `codex`, write the autostart entry, and call `notify-send`.
@@ -134,14 +134,14 @@ sudo snap alias claude-codex-usage-companion claude-codex-usage
 To install the included Plasma widget:
 
 ```bash
-kpackagetool6 --type Plasma/Applet --install /snap/claude-codex-usage-companion/current/usr/share/plasma/claude-codex-usage-companion-0.2.3.plasmoid
+kpackagetool6 --type Plasma/Applet --install /snap/claude-codex-usage-companion/current/usr/share/plasma/claude-codex-usage-companion-0.2.4.plasmoid
 ```
 
 #### Portable archive
 
 ```bash
-tar -xzf claude-codex-usage-companion-0.2.3-linux-x64.tar.gz
-cd claude-codex-usage-companion-0.2.3-linux-x64
+tar -xzf claude-codex-usage-companion-0.2.4-linux-x64.tar.gz
+cd claude-codex-usage-companion-0.2.4-linux-x64
 install -D -m 755 claude-codex-usage-companion ~/.local/bin/claude-codex-usage-companion
 ```
 
@@ -154,14 +154,14 @@ The autostart entry uses the path of the app file. If you move the file, disable
 Use this package only with the snap or the portable archive. Install it without root access:
 
 ```bash
-kpackagetool6 --type Plasma/Applet --install ./claude-codex-usage-companion-0.2.3.plasmoid
+kpackagetool6 --type Plasma/Applet --install ./claude-codex-usage-companion-0.2.4.plasmoid
 ```
 
 To update the widget, use `--upgrade` instead of `--install`.
 
 #### Codex plugin
 
-Extract `CodexUsageCompanionMarketplace-v0.2.3-linux-x64.zip`. Then add the marketplace:
+Extract `CodexUsageCompanionMarketplace-v0.2.4-linux-x64.zip`. Then add the marketplace:
 
 ```bash
 codex plugin marketplace add /path/to/extracted-marketplace

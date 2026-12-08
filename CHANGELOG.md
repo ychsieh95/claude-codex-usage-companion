@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-08
+
+### Added
+
+- A **System tray icon look** setting in **Settings → Window**. When the tray icon shows a usage percentage, it can draw it as a number (as before), a ring, a pie, or a battery. The ring, pie, and battery use the panel's green, yellow, orange, and red usage colors.
+- Tray icon styles that combine the limits shown in the panel, like the header badge: lowest remaining, average, and the lowest and average for Claude or Codex alone. Averages use the **Badge average** setting. With **Gap from even pace**, the icon shows the signed gap (for example `-12`) in the pace colors.
+- A **Codex weekly remaining** tray icon style, next to Codex 5-hour remaining, so the tray icon can show either Codex limit like it can for Claude.
+
+### Changed
+
+- The tray icon's number digits now use the usage color (green, yellow, orange, or red) instead of white. They stay white until usage is available.
+- The **Codex session remaining** tray icon style is now named **Codex 5-hour remaining**. It still shows the weekly limit when the 5-hour limit is not available.
+
 ## [0.2.3] - 2026-11-27
 
 ### Added
@@ -212,6 +225,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - No telemetry. This app never stores or writes authentication tokens of its own; when Claude usage is enabled, it reads the OAuth access token Claude Code already stores locally and sends it only to Anthropic's official API over HTTPS.
 
+[0.2.4]: https://github.com/ychsieh95/claude-codex-usage-companion/releases/tag/v0.2.4
+[0.2.3]: https://github.com/ychsieh95/claude-codex-usage-companion/releases/tag/v0.2.3
 [0.2.2]: https://github.com/ychsieh95/claude-codex-usage-companion/releases/tag/v0.2.2
 [0.2.1]: https://github.com/ychsieh95/claude-codex-usage-companion/releases/tag/v0.2.1
 [0.2.0]: https://github.com/ychsieh95/claude-codex-usage-companion/releases/tag/v0.2.0
