@@ -27,3 +27,7 @@
   - `wwwroot/css/claude-codex-usage-companion.css` (page styles, if layout changes)
   - `README.md`, `README.zh-TW.md`, `docs/PRIVACY.md`, and `docs/update-history/app/README.en-US.md` / `README.zh-TW.md` (HoleyCC's own docs and update history entry for the change)
 - Follow HoleyCC's own `CLAUDE.md` when editing that repository.
+
+## Image processing
+
+- When a task needs image processing, such as generating, editing, compositing, or retouching images, you can hand that part to Codex with `codex exec` instead of doing it yourself. Give Codex the input and output paths and the rules in `AGENTS.md` that apply, then inspect every resulting image before reporting the task complete.
