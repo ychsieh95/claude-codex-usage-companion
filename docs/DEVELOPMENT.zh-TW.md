@@ -26,6 +26,7 @@ bash scripts/build-linux.sh linux-arm64   # ARM64
 
 - `bash scripts/install-plasma-widget.sh`：從原始碼目錄安裝小工具。
 - `bash scripts/capture-screenshots.sh`：產生 `assets/screenshots/` 中的螢幕截圖。
+- `bash scripts/sync-history.sh`：將更新記錄發布至[更新紀錄頁面](https://holey.cc/Tools/ClaudeCodexUsageCompanion/History/zh-tw)。請參閱[網站更新紀錄](#網站更新紀錄)。
 
 開發時可執行：
 
@@ -33,6 +34,15 @@ bash scripts/build-linux.sh linux-arm64   # ARM64
 dotnet run --project src/CodexUsageCompanion -- status
 dotnet run --project src/CodexUsageCompanion -- gui
 ```
+
+## 網站更新紀錄
+
+網站會顯示 `CHANGELOG.md` 及其繁體中文翻譯 `CHANGELOG.zh-TW.md` 的副本。這項工作由維護者執行，需要可透過 SSH 存取伺服器。
+
+1. 將 `.env.example` 複製為 `.env` 並填入設定。此步驟只需執行一次。
+2. 在 `CHANGELOG.zh-TW.md` 中翻譯新版本。版本標題須保持不變。
+3. 執行 `bash scripts/sync-history.sh -n`，在不變更檔案的情況下進行比較。
+4. 執行 `bash scripts/sync-history.sh` 以發布。指令碼會在複製前詢問。
 
 ## Linux 行為
 

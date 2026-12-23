@@ -26,6 +26,7 @@ Other scripts:
 
 - `bash scripts/install-plasma-widget.sh`: install the widget from the source tree.
 - `bash scripts/capture-screenshots.sh`: generate the screenshots in `assets/screenshots/`.
+- `bash scripts/sync-history.sh`: publish the changelog on the [update history page](https://holey.cc/Tools/ClaudeCodexUsageCompanion/History). See [Website update history](#website-update-history).
 
 For a development run:
 
@@ -33,6 +34,15 @@ For a development run:
 dotnet run --project src/CodexUsageCompanion -- status
 dotnet run --project src/CodexUsageCompanion -- gui
 ```
+
+## Website update history
+
+The website shows copies of `CHANGELOG.md` and its Traditional Chinese translation, `CHANGELOG.zh-TW.md`. This task is for the maintainer and needs SSH access to the server.
+
+1. Copy `.env.example` to `.env` and fill it in. Do this step only once.
+2. Translate the new version in `CHANGELOG.zh-TW.md`. Keep the version headings unchanged.
+3. Run `bash scripts/sync-history.sh -n` to compare the files without changes.
+4. Run `bash scripts/sync-history.sh` to publish them. The script asks before it copies.
 
 ## Linux behavior
 

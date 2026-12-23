@@ -194,7 +194,7 @@ kpackagetool6 --type Plasma/Applet --remove com.github.ychsieh95.claude-codex-us
 
 - [使用說明](docs/USER-GUIDE.zh-TW.md)
 - [開發](docs/DEVELOPMENT.zh-TW.md)
-- [變更記錄](CHANGELOG.md)
+- [變更記錄](CHANGELOG.zh-TW.md)
 - [隱私權](docs/PRIVACY.md)
 - [安全性](docs/SECURITY.md)
 - [參與貢獻](docs/CONTRIBUTING.md)
